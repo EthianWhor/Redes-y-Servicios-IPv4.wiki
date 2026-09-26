@@ -6,7 +6,7 @@ _(Indicadores: simular en el cableado estructurado de Packet Tracer la topologí
 
 Ejecutamos `show spanning-tree` en SW1_Intranet. Confirma prioridad 4096 (+ sys-id-ext) y “This bridge is the root” en las VLANs 35, 40 y 80:
 
-![STP root SW1_Intranet](images/stp-sw1-root.png)
+<img width="443" height="550" alt="Captura de pantalla 2026-09-25 191501" src="https://github.com/user-attachments/assets/aaf95ded-1d8b-4dc5-bddc-5d8e70055de8" />
 
 ## 5.2 OSPF — adyacencia FULL
 
