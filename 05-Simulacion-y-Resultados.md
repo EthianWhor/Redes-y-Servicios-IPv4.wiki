@@ -12,19 +12,19 @@ Ejecutamos `show spanning-tree` en SW1_Intranet. Confirma prioridad 4096 (+ sys-
 
 En R_SOHO, `show ip ospf neighbor` muestra adyacencia **FULL** con el vecino 2.2.2.2 (ISP_BOG) sobre Serial0/0/0:
 
-![OSPF FULL R_SOHO-ISP_BOG](images/ospf-full-rsoho-ispbog.png)
+<img width="489" height="83" alt="Captura de pantalla 2026-09-25 191747" src="https://github.com/user-attachments/assets/85e2b8ad-8d23-4282-9036-2d7d770d1670" />
 
 ## 5.3 Telnet — gestión remota
 
 Sesión Telnet exitosa contra 172.22.9.2 (SW1_Intranet, VLAN 99). Aparece el banner de acceso restringido y el login funciona correctamente:
 
-![Telnet SW1_Intranet](images/telnet-sw1-intranet.png)
+<img width="543" height="114" alt="Captura de pantalla 2026-09-25 192451" src="https://github.com/user-attachments/assets/edac2d5d-aee6-4701-a293-6f25d0f9fe19" />
 
 ## 5.4 DNS + Web
 
 Desde un cliente resolvimos `jdcred.net` y cargamos la página del Web_Server (203.0.118.2, puerto 80) a través del DNS_Server (203.0.118.3). La página lista a los tres integrantes del equipo:
 
-![Web y DNS jdcred.net](images/web-dns-jdcred-net.png)
+<img width="629" height="255" alt="Captura de pantalla 2026-09-25 214538" src="https://github.com/user-attachments/assets/af52e141-aa2d-4ca4-a121-7467a07d201d" />
 
 ## 5.5 Clientes inalámbricos — no se lograron conectar
 
