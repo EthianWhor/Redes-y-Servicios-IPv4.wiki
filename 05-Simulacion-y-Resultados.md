@@ -1,0 +1,53 @@
+# 5. Simulación y Resultados
+
+_(Indicadores: simular en el cableado estructurado de Packet Tracer la topología SOHO propuesta; evaluar los resultados de la experimentación con capturas del Simulador/Packet Filters de Packet Tracer.)_
+
+## 5.1 Spanning Tree — SW1_Intranet como raíz
+
+Ejecutamos `show spanning-tree` en SW1_Intranet. Confirma prioridad 4096 (+ sys-id-ext) y “This bridge is the root” en las VLANs 35, 40 y 80:
+
+![STP root SW1_Intranet](images/stp-sw1-root.png)
+
+## 5.2 OSPF — adyacencia FULL
+
+En R_SOHO, `show ip ospf neighbor` muestra adyacencia **FULL** con el vecino 2.2.2.2 (ISP_BOG) sobre Serial0/0/0:
+
+![OSPF FULL R_SOHO-ISP_BOG](images/ospf-full-rsoho-ispbog.png)
+
+## 5.3 Telnet — gestión remota
+
+Sesión Telnet exitosa contra 172.22.9.2 (SW1_Intranet, VLAN 99). Aparece el banner de acceso restringido y el login funciona correctamente:
+
+![Telnet SW1_Intranet](images/telnet-sw1-intranet.png)
+
+## 5.4 DNS + Web
+
+Desde un cliente resolvimos `jdcred.net` y cargamos la página del Web_Server (203.0.118.2, puerto 80) a través del DNS_Server (203.0.118.3). La página lista a los tres integrantes del equipo:
+
+![Web y DNS jdcred.net](images/web-dns-jdcred-net.png)
+
+## 5.5 Clientes inalámbricos — no se lograron conectar
+
+Intentamos asociar los clientes inalámbricos al AP LAP1 (gestionado por WLC1):
+
+- Smartphone0 → SSID Guest_E6 (VLAN 35)
+- Tablet PC0 → SSID Internal_E6 (VLAN 80)
+- Laptop0 → SSID TIStaff_E6 (VLAN 40)
+
+No se asociaron.
+
+Revisamos varias posibles causas:
+
+1. **Puerto del AP en el switch.** LAP1 está conectado a SW2 Fa0/1, que está en VLAN 99 (nativa/mgmt). En modo local el AP necesita el troncal con las VLANs de datos; en FlexConnect el puerto de acceso también debe estar bien configurado. Verificamos la configuración del puerto y del mapeo de VLANs en el WLC.
+2. **WLANs y mapeo de VLAN.** Las WLANs y el direccionamiento del WLC se configuraron según lo especificado (archivo `Direccionamiento_Servicios_WLC_Equipo6.txt`).
+3. **Radios del AP.** En la GUI del WLC-3504 la pestaña de Radios (802.11b/g/n) no está disponible en Packet Tracer (“This feature is not available in this simulation”). Sin poder habilitar el radio a nivel de controlador, el AP no transmite, independientemente de cómo estén las WLANs.
+
+La limitación de la GUI del WLC en el simulador parece ser la causa principal. No encontramos una vía alternativa por CLI para forzar la habilitación de los radios.
+
+**Prueba que nos faltó hacer:** un ping desde un cliente (si hubiera logrado asociarse) hacia su gateway de VLAN, para separar si el problema era solo DHCP o la asociación misma. Como no hubo asociación visible, esa prueba no se pudo ejecutar.
+
+**Conclusión:** en este entorno de Packet Tracer no fue posible conectar los clientes inalámbricos. La configuración de WLANs, VLANs dinámicas y direccionamiento del WLC se completó; el bloqueo ocurre en el paso de habilitación de radio, que el simulador no permite configurar. Lo documentamos como limitación conocida de Packet Tracer, no como error de configuración nuestra.
+
+## 5.6 Pendiente
+
+- Capturas de Simulation Mode / Packet Filters mostrando el recorrido paquete a paquete (por ejemplo una secuencia DHCP DORA completa o el trazado de un paquete NAT-eado). Quedan por agregar.
